@@ -1,0 +1,40 @@
+/* ================= hit counter ================= */
+.counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: rgba(42, 30, 32, 0.75);
+}
+
+.digits {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: #1c1018;
+  border: 2px solid;
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+}
+
+.digits span {
+  width: 14px;
+  text-align: center;
+  font-family: var(--lcd);
+  font-size: 22px;
+  line-height: 1;
+  color: #7dff6a;
+  text-shadow: 0 0 6px rgba(125, 255, 106, 0.7);
+  background: #2a1924;
+}
+
+
+/* ================= sparkle trail ================= */
+.trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}

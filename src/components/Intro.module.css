@@ -1,0 +1,124 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  cursor: text;
+  font-family: var(--mono);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    opacity 1s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.1s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1s ease;
+}
+
+:global(html[data-touch]) .intro {
+  touch-action: none;
+  top: var(--tg-top, 0px);
+  bottom: auto;
+  height: var(--tg-h, 100%);
+}
+
+/* the head script said "skip": never show the overlay, even for the frame before hydration */
+:global(html:not([data-intro="playing"])) .intro[data-phase="idle"] {
+  display: none;
+}
+
+.leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  box-shadow: none;
+}
+
+.intro .stage {
+  background-color: #f7e9f0;
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+}
+
+/* CRT flash on reveal */
+.flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  animation: flash 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  0% { opacity: 0; transform: scaleY(0.02); }
+  20% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; }
+}
+
+.footer {
+  position: absolute;
+  left: calc(24px + env(safe-area-inset-left));
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--pixel);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.hints {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0.7;
+}
+
+.strong {
+  color: #b0287a;
+}
+
+.coarse {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .fine {
+    display: none;
+  }
+  .coarse {
+    display: inline;
+  }
+}
+
+.skip {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    left: calc(16px + env(safe-area-inset-left));
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .hints {
+    gap: 12px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash { display: none; }
+}

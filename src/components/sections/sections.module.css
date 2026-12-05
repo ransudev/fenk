@@ -1,0 +1,580 @@
+/* Hallmark · macrostructure: custom (Y2K scrapbook) · tone: playful · anchor hue: gel-pen pink
+ * Notebook paper, taped polaroids, torn scraps, index cards, sticky notes and die-cut stickers.
+ * Display: Bodoni cut-out labels · notes: Caveat (gel pen) · body: EB Garamond. */
+
+.section {
+  position: relative;
+  width: min(760px, 100% - 32px);
+  margin: 0 auto;
+  padding: 3.5rem 0;
+  color: var(--ink);
+  text-align: center;
+}
+
+.wide {
+  width: min(980px, 100% - 32px);
+}
+
+/* ---------- headings: a label cut out of a magazine and stuck down ---------- */
+.headingRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.cutout {
+  display: inline-block;
+  margin: 0 0 1.4rem;
+  padding: 0.18em 0.5em 0.22em;
+  max-width: 100%;
+  font-family: var(--bodoni);
+  font-weight: 800;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: #fff;
+  background: var(--label);
+  transform: rotate(-2deg);
+  box-shadow: var(--scrap-shadow);
+}
+
+.headingRow .cutout {
+  margin: 0;
+}
+
+/* ---------- stickers ---------- */
+.sticker {
+  flex: none;
+  filter: drop-shadow(0 3px 3px rgba(90, 30, 60, 0.28));
+  pointer-events: none;
+}
+
+.stickerInline {
+  width: clamp(54px, 12vw, 76px);
+  height: auto;
+  transform: rotate(10deg);
+}
+
+.stickerAbout,
+.stickerLinks {
+  position: absolute;
+  width: clamp(58px, 13vw, 84px);
+  height: auto;
+}
+
+.stickerAbout {
+  top: -24px;
+  right: -14px;
+  transform: rotate(14deg);
+}
+
+.stickerLinks {
+  bottom: -22px;
+  right: -12px;
+  transform: rotate(-12deg);
+}
+
+/* ---------- washi tape ---------- */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 108px;
+  height: 26px;
+  box-shadow: 0 1px 2px rgba(80, 30, 50, 0.12);
+  -webkit-mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% 7px repeat-y, conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% 7px repeat-y;
+  mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% 7px repeat-y, conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% 7px repeat-y;
+  pointer-events: none;
+}
+
+.tapePink { background: var(--tape-pink); }
+.tapeBlue { background: var(--tape-blue); }
+.tapeLilac { background: var(--tape-lilac); }
+
+.tapeTop {
+  top: -13px;
+  left: calc(50% - 54px);
+  transform: rotate(-3deg);
+}
+
+.tapeCorner {
+  top: -10px;
+  left: -26px;
+  transform: rotate(-38deg);
+}
+
+/* ---------- about: a page of lined notebook paper ---------- */
+.notebook {
+  position: relative;
+  padding: 2.4rem clamp(1.2rem, 5vw, 2.6rem) 2.2rem clamp(3rem, 9vw, 4.4rem);
+  text-align: start;
+  background:
+    radial-gradient(circle at 1.25rem 3.2rem, var(--page-mid) 0 0.42rem, transparent 0.46rem),
+    radial-gradient(circle at 1.25rem 50%, var(--page-mid) 0 0.42rem, transparent 0.46rem),
+    radial-gradient(circle at 1.25rem calc(100% - 3.2rem), var(--page-mid) 0 0.42rem, transparent 0.46rem),
+    linear-gradient(90deg, transparent calc(clamp(3rem, 9vw, 4.4rem) - 0.7rem), var(--notebook-margin) calc(clamp(3rem, 9vw, 4.4rem) - 0.7rem) calc(clamp(3rem, 9vw, 4.4rem) - 0.6rem), transparent calc(clamp(3rem, 9vw, 4.4rem) - 0.6rem)),
+    repeating-linear-gradient(180deg, var(--notebook) 0 calc(1.8rem - 1px), var(--notebook-line) calc(1.8rem - 1px) 1.8rem);
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0.6rem;
+  box-shadow: var(--scrap-shadow);
+  transform: rotate(-0.6deg);
+}
+
+.notebook .cutout {
+  transform: rotate(-3deg) translateX(-0.2em);
+}
+
+.ruled {
+  margin: 0 0 1.8rem;
+  max-width: 34em;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.8rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.ruled:last-of-type {
+  margin-bottom: 0;
+}
+
+/* sticky notes for "currently" */
+.postits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.2rem;
+  margin: 1.8rem 0 0;
+}
+
+.postit {
+  width: min(100%, 13.5rem);
+  min-height: 8.5rem;
+  padding: 1rem 1rem 1.1rem;
+  text-align: start;
+  background: var(--paper);
+  box-shadow: 0 2px 2px rgba(80, 30, 50, 0.1), 0 14px 18px -12px rgba(110, 50, 60, 0.5);
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.postit dt {
+  margin-bottom: 0.3rem;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gel-pink);
+}
+
+.postit dd {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.postYellow { --paper: var(--post-yellow); }
+.postPink { --paper: var(--post-pink); }
+.postBlue { --paper: var(--post-blue); }
+.postGreen { --paper: var(--post-green); }
+
+/* ---------- projects: a wall of taped polaroids ---------- */
+.polaroids {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 4vw, 2.6rem);
+  text-align: start;
+}
+
+.polaroids > li {
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.polaroid {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 20px;
+  background: var(--polaroid);
+  box-shadow: var(--scrap-shadow);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--post-pink);
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.caption {
+  margin: 0.8rem 4px 0.3rem;
+  font-family: var(--hand);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--gel-pink);
+  overflow-wrap: anywhere;
+}
+
+.captionYear {
+  color: var(--gel-purple);
+  font-size: 0.8em;
+}
+
+.blurb {
+  margin: 0 4px 0.9rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* little label-maker tags for the tech used */
+.labels {
+  list-style: none;
+  margin: 0 4px 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.labels li {
+  padding: 0.2rem 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--post-yellow);
+  box-shadow: 0 1px 2px rgba(80, 30, 50, 0.18);
+}
+
+.labels li:nth-child(3n + 2) { background: var(--post-blue); }
+.labels li:nth-child(3n + 3) { background: var(--post-green); }
+
+.actions {
+  margin: auto 4px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+/* embossed label-maker strip: the primary action */
+.dymo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: 3px;
+  background: var(--label);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.15), 0 2px 4px rgba(80, 20, 50, 0.3);
+  transform: rotate(-1deg);
+}
+
+/* a gel-pen link, underlined with a wobbly line */
+.penLink {
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gel-blue);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .polaroids {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- tech stack: a sheet of die-cut logo stickers ---------- */
+.stickerSheets {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  padding-top: 0.4rem;
+}
+
+.sheetTitle {
+  margin: 0 0 1rem;
+  font-family: var(--hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: lowercase;
+  color: var(--gel-pink);
+}
+
+.skillStickers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem 1.2rem;
+}
+
+/* each sticker: logo on a white die-cut disc, name and hearts underneath */
+.skillSticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 7.5rem;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.logoDisc {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--polaroid);
+  border: 5px solid #fff;
+  box-shadow:
+    0 0 0 1px rgba(80, 30, 50, 0.08),
+    0 3px 4px rgba(80, 30, 50, 0.18),
+    0 12px 18px -10px rgba(120, 40, 70, 0.5);
+}
+
+.logo {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.logoText {
+  font-family: var(--sans);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gel-blue);
+}
+
+.skillName {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.hearts {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.heartOn { color: var(--gel-pink); }
+.heartOff { color: var(--gel-pink); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skillSticker {
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .skillSticker:hover {
+    transform: rotate(0deg) scale(1.06);
+  }
+}
+
+/* ---------- experience: taped index cards ---------- */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  text-align: start;
+}
+
+.cards > li {
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.cards > li:nth-child(even) {
+  margin-left: clamp(0px, 6vw, 3rem);
+}
+
+.cards > li:nth-child(odd) {
+  margin-right: clamp(0px, 6vw, 3rem);
+}
+
+.indexCard {
+  position: relative;
+  padding: 1.5rem 1.4rem 1.3rem;
+  background:
+    linear-gradient(180deg, transparent 3.4rem, var(--notebook-margin) 3.4rem calc(3.4rem + 2px), transparent calc(3.4rem + 2px)),
+    repeating-linear-gradient(180deg, var(--notebook) 0 calc(1.7rem - 1px), var(--notebook-line) calc(1.7rem - 1px) 1.7rem);
+  background-position: 0 0, 0 0.35rem;
+  box-shadow: var(--scrap-shadow);
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.9rem;
+}
+
+.kind {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gel-purple);
+}
+
+/* a rubber date stamp */
+.stamp {
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--gel-pink);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gel-pink);
+  transform: rotate(3deg);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.7rem;
+  overflow-wrap: anywhere;
+}
+
+.org {
+  margin: 0 0 0.2rem;
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--gel-pink);
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7rem;
+  color: var(--ink-soft);
+}
+
+.points li::marker {
+  content: "♡  ";
+  color: var(--gel-pink);
+}
+
+/* ---------- say hi: a page torn from a pink notepad ---------- */
+.notepad {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2.4rem clamp(1.2rem, 5vw, 2.4rem) 2.4rem;
+  background: var(--post-pink);
+  box-shadow: var(--scrap-shadow);
+  transform: rotate(0.8deg);
+}
+
+.away {
+  margin: 0 0 1.2rem;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--gel-purple);
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: start;
+}
+
+.linkList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(176, 40, 122, 0.4);
+}
+
+.linkLabel {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- hover: straighten the paper a touch ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polaroids > li {
+    transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .polaroids > li:hover {
+    transform: rotate(0deg) translateY(-4px);
+  }
+}
+
+/* ---------- footer ---------- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 16px calc(3rem + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.copy {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  color: var(--ink-soft);
+}

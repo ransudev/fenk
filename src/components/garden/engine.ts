@@ -4,6 +4,7 @@
 // space cuts the stems, backspace withers, enter clears (or calls onEnter).
 
 type Pt = [number, number];
+import type { RoseRenderer as Roses3D } from "./rose3d";
 
 export interface GardenPalette {
   bg: string;
@@ -29,12 +30,23 @@ export const Y2K_PINK: GardenPalette = {
   text: "#2A1E20",
 };
 
+/** Silver stems and hot-pink blooms, for the plum intro stage and the chrome card. */
+export const CHROME_PINK: GardenPalette = {
+  bg: "#1A0614",
+  flower: "#FF4FA3",
+  stem: "#B9B3C6",
+  line: "#FFD1E6",
+  text: "#FF8CC6",
+};
+
 export interface GardenOptions {
   palette?: GardenPalette;
   /** "chrome" fills each letter with a Y2K chrome gradient instead of a flat colour. */
   textStyle?: "solid" | "chrome";
   /** Twinkling four-point stars around some of the roses. */
   sparkles?: boolean;
+  /** Render the roses as real 3D blooms (WebGL, loaded lazily). Falls back to the 2D roses until ready or if WebGL is unavailable. */
+  roses3d?: boolean;
   font?: string;
   density?: number;
   boil?: boolean;
@@ -104,6 +116,9 @@ export class Garden {
   ro: ResizeObserver | null = null;
   private off: (() => void)[] = [];
   private still = false;
+  private r3: Roses3D | null = null;
+  private r3on = false;
+  private gone = false;
 
   constructor(canvas: HTMLCanvasElement, input: HTMLInputElement | null, opts: GardenOptions = {}) {
     this.canvas = canvas;
@@ -122,6 +137,7 @@ export class Garden {
       scale: 1,
       textStyle: "solid",
       sparkles: false,
+      roses3d: false,
       ...opts,
     };
     this.g = canvas.getContext("2d")!;
@@ -179,12 +195,25 @@ export class Garden {
       document.fonts.load(`700 100px ${this.o.font}`).then(() => { this.cache = {}; this.layout(true); }).catch(() => {});
     }
 
+    if (this.o.roses3d) {
+      import("./rose3d")
+        .then((m) => {
+          if (this.gone) return;
+          this.r3 = m.createRoseRenderer();
+          if (this.still) this.renderStill();
+        })
+        .catch(() => {});
+    }
+
     const loop = () => { this.raf = requestAnimationFrame(loop); if (this.running) this.frame(); };
     loop();
     if (this.o.interactive && !this.touch && this.input) setTimeout(() => this.input?.focus({ preventScroll: true }), 50);
   }
 
   destroy() {
+    this.gone = true;
+    this.r3?.dispose();
+    this.r3 = null;
     cancelAnimationFrame(this.raf);
     this.cancelAuto();
     this.ro?.disconnect();
@@ -385,8 +414,8 @@ export class Garden {
         if (this.o.textStyle === "chrome") {
           // sky-to-silver top, hard horizon, pink-mauve bottom: classic Y2K chrome
           const top = y - S * 0.78, gr = g.createLinearGradient(x, top, x, y + S * 0.08);
-          gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(0.22, "#CFE6FF"); gr.addColorStop(0.47, "#8E9BB5");
-          gr.addColorStop(0.5, "#3C2B40"); gr.addColorStop(0.56, "#B05C8C"); gr.addColorStop(0.8, "#FFB8DB"); gr.addColorStop(1, "#FFFFFF");
+          gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(0.18, "#F1EDF5"); gr.addColorStop(0.44, "#ADA5BC");
+          gr.addColorStop(0.5, "#3B2A40"); gr.addColorStop(0.57, "#9A5F86"); gr.addColorStop(0.8, "#FFC1DF"); gr.addColorStop(1, "#FFFFFF");
           g.lineJoin = "round"; g.lineWidth = Math.max(1.5, S * 0.03); g.strokeStyle = col; g.strokeText(ch, x, y);
           g.fillStyle = gr; g.fillText(ch, x, y);
           g.lineWidth = Math.max(0.8, S * 0.008); g.strokeStyle = "rgba(255,255,255,0.9)"; g.strokeText(ch, x, y);
@@ -739,7 +768,9 @@ export class Garden {
     else { g.fillStyle = this.o.palette.bg; g.fillRect(0, 0, this.W, this.H); }
     const B = this.backend(g), C = this.colors();
     const st = { letters: this.letters, S: this.Sd, C, boil: this.o.boil, recoil: this.o.recoil, speed: 1, wither: 260, face: true };
+    this.r3on = !!this.r3?.ok;
     this.render(B, now, st);
+    this.r3on = false;
     if (this.o.flies) this.drawFlies(B, now, C);
     if (this.o.caret) {
       const S = this.Sd, on = now - this.lastKey < 500 || Math.floor(now / 530) % 2 === 0, hf = this.eo((now - this.t0) / 600);
@@ -776,9 +807,12 @@ export class Garden {
         }
       }
     };
+    const roses = () => { if (this.r3on) this.r3!.flush(this.g, this.W, this.H, this.dpr); };
     draw(0);
+    roses();
     if (!this.o.hideText) for (const l of L) if (l.ch !== " " && !l.dead) B.text(l.ch, l.x, l.y, S, st.C.text);
     draw(1);
+    roses();
     if (this.o.sparkles) this.drawSparkles(B, now);
   }
   // twinkling four-point stars beside roughly a third of the open roses
@@ -835,7 +869,8 @@ export class Garden {
       if (kk <= 0.001) return;
       const p = wx(e.x, e.y), tl = st.face ? this.faceTurn(e, p[0], p[1]) : null;
       if (st.face && !l.dead && a > 700) this.perch.push({ id: e.id, x: p[0], y: p[1], R: e.R * S * kk });
-      this.rose(B, p[0], p[1], e.R * S * kk, e.rot + j[2] + (tl ? tl[0] * 0.22 : 0), e, a, tl);
+      if (this.r3on) this.r3!.add({ x: p[0], y: p[1], R: e.R * S * kk, rot: e.rot + j[2], a, lx: tl ? tl[0] : 0, ly: tl ? tl[1] : 0, ph1: e.ph1, ph2: e.ph2 });
+      else this.rose(B, p[0], p[1], e.R * S * kk, e.rot + j[2] + (tl ? tl[0] * 0.22 : 0), e, a, tl);
     }
   }
 }

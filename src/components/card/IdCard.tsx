@@ -77,13 +77,10 @@ export default function IdCard() {
       <figcaption className={s.caption}>
         <span className={s.side}>{flipped ? "Back" : "Frontage"}</span>
         <button type="button" className={s.hint} aria-pressed={flipped} aria-controls="id-card" onClick={toggle}>
-          <span className="blink" aria-hidden="true">
-            ▸
-          </span>{" "}
-          click to flip<span className="sr-only"> the card</span>{" "}
-          <span className="blink" aria-hidden="true">
-            ◂
-          </span>
+          <svg className={s.hintIcon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12a8 8 0 0 1 13.7-5.6M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6M4 20v-4.5h4.5" />
+          </svg>
+          click to flip<span className="sr-only"> the card</span>
         </button>
         {/* On narrow screens the card's printed text is too small to read, so repeat it at a readable size.
             Screen readers already get it from the card itself. */}

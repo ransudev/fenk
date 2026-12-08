@@ -1,32 +1,43 @@
 import Intro from "@/components/Intro";
-import IdCard from "@/components/card/IdCard";
-import { About, Experience, Footer, Links, Projects, Skills } from "@/components/sections/Sections";
+import ControlStrip from "@/components/nav/ControlStrip";
+import ChromeEffects from "@/components/chrome/ChromeEffects";
+import { ChromeDefs } from "@/components/chrome/Bits";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
+import Contact from "@/components/sections/Contact";
 import SparkleTrail from "@/components/y2k/SparkleTrail";
-import styles from "./page.module.css";
+import Tape from "@/components/y2k/Tape";
+import ScrollWorld from "@/components/y2k/ScrollWorld";
+import { site } from "@/content/site";
 
 export default function Home() {
   return (
     <>
+      <a href="#about" className="skip-link">
+        Skip to content
+      </a>
+      <ChromeDefs />
       <Intro />
-      <main>
-        <section className={styles.hero}>
-          <div className="rise">
-            <IdCard />
-          </div>
-          <a href="#about" className={`${styles.scroll} rise`} style={{ "--rise-delay": "0.5s" } as React.CSSProperties}>
-            scroll
-            <span aria-hidden="true">↓</span>
-          </a>
-        </section>
-        <div className="rise" style={{ "--rise-delay": "0.3s" } as React.CSSProperties}>
-          <About />
-          <Projects />
-          <Skills />
-          <Experience />
-          <Links />
-          <Footer />
+      <ControlStrip />
+      <ScrollWorld />
+      <main className="world-main">
+        <Hero />
+        <About />
+        <Projects />
+        <div className="tape-slot">
+          <Tape items={site.skills.flatMap((g) => g.items.map((i) => i.name))} tone="chrome" tilt={2} speed={60} reverse />
         </div>
+        <Skills />
+        <Experience />
+        <div className="tape-slot">
+          <Tape items={["say hi", "leave a message", site.cardTitle, "online now"]} tone="plum" tilt={-2} speed={30} />
+        </div>
+        <Contact />
       </main>
+      <ChromeEffects />
       <SparkleTrail />
     </>
   );

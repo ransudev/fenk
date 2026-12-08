@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import s from "./y2k.module.css";
 
-const COLORS = ["#ff4fa3", "#ffffff", "#9ad8ff", "#c9b6ff", "#ffd34f"];
+const COLORS = ["#ff4fa3", "#ffffff", "#ff8cc6", "#e6e1ee", "#ffd1e6"];
 const MAX = 80;
 
 interface P { x: number; y: number; vx: number; vy: number; r: number; life: number; t: number; c: string; rot: number }

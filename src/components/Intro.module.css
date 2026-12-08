@@ -39,7 +39,18 @@
 }
 
 .intro .stage {
-  background-color: #f7e9f0;
+  background:
+    radial-gradient(60% 50% at 50% 45%, #4a0f3c 0%, transparent 70%),
+    radial-gradient(80% 40% at 50% 110%, rgba(255, 79, 163, 0.35), transparent 70%),
+    var(--plum);
+}
+
+.boot {
+  position: absolute;
+  top: calc(22px + env(safe-area-inset-top));
+  left: calc(24px + env(safe-area-inset-left));
+  color: var(--on-plum-soft);
+  opacity: 0.8;
 }
 
 .scan {
@@ -51,7 +62,7 @@
 .flash {
   position: fixed;
   inset: 0;
-  background: #fff;
+  background: radial-gradient(circle, #fff 0%, #ffd1e6 60%, #ff4fa3 100%);
   animation: flash 0.55s ease-out forwards;
   pointer-events: none;
 }
@@ -72,10 +83,11 @@
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  font-family: var(--pixel);
+  font-family: var(--code);
   font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-plum);
 }
 
 .hints {
@@ -86,7 +98,7 @@
 }
 
 .strong {
-  color: #b0287a;
+  color: var(--bubblegum);
 }
 
 .coarse {

@@ -2,7 +2,7 @@
 
 import { site } from "@/content/site";
 import TypeGarden from "../garden/TypeGarden";
-import { Y2K_PINK, type Garden } from "../garden/engine";
+import { CHROME_PINK, type Garden } from "../garden/engine";
 import Barcode from "./Barcode";
 import Tribal from "./Tribal";
 import s from "./card.module.css";
@@ -26,7 +26,7 @@ export default function CardBack({ onGarden, inactive = false }: { onGarden: (g:
           <TypeGarden
             withInput={false}
             onReady={onGarden}
-            options={{ interactive: false, caret: false, hideText: true, flies: false, transparent: true, density: 1.5, scale: 1.25, palette: Y2K_PINK, sparkles: true }}
+            options={{ interactive: false, caret: false, hideText: true, flies: false, transparent: true, density: 1.5, scale: 1.25, palette: CHROME_PINK, sparkles: true }}
           />
         </div>
         <span className={`${s.the} glitter-text`}>{back.titleScript}</span>

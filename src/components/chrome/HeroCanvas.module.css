@@ -1,0 +1,59 @@
+.box {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+}
+
+/* a flat stand-in for the 3D charm: an SVG chrome heart on a CSS chain */
+.charm {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: swing 4.5s ease-in-out infinite;
+}
+.chain {
+  width: 4px;
+  height: 34vh;
+  background: repeating-linear-gradient(180deg, #f4f0f8 0 6px, #8c8399 6px 8px, #f4f0f8 8px 12px, transparent 12px 14px);
+  border-radius: 2px;
+}
+.heart {
+  width: clamp(80px, 9vw, 130px);
+  margin-top: -4px;
+  filter: drop-shadow(0 14px 20px rgba(26, 6, 20, 0.6));
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(5deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+@media (max-width: 760px) {
+  .charm {
+    right: auto;
+    left: 14%;
+  }
+  .chain {
+    height: 16vh;
+  }
+  .heart {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charm {
+    animation: none;
+  }
+}

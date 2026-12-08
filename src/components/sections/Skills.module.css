@@ -1,0 +1,287 @@
+.skills {
+  position: relative;
+  padding: clamp(64px, 10vw, 140px) 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  max-width: 1440px;
+  margin: clamp(28px, 4vw, 48px) auto clamp(32px, 5vw, 64px);
+  padding: 0 var(--gutter);
+}
+
+.title {
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+.sticker {
+  --r: 5deg;
+  position: absolute;
+  left: 0.1em;
+  top: -1.7em;
+}
+.decoDaisy {
+  width: clamp(40px, 4.4vw, 68px);
+  right: -0.5em;
+  top: -0.3em;
+}
+.tw {
+  width: clamp(16px, 1.8vw, 26px);
+  left: 30%;
+  bottom: -0.15em;
+  animation-delay: -1.4s;
+}
+
+.title em {
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--hot-pink);
+  text-shadow: 0 0 22px rgba(255, 79, 163, 0.4);
+}
+
+.key {
+  max-width: 22rem;
+  margin: 0 0 0.6em;
+  color: var(--ink-soft);
+}
+.key b {
+  color: var(--pink-ink);
+}
+
+.bracelets {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.bracelet {
+  position: relative;
+  padding-top: 8px;
+}
+
+.group {
+  position: absolute;
+  left: 0;
+  top: -26px;
+  color: var(--pink-ink);
+}
+
+/* the chrome chain everything hangs from */
+.chain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100px;
+  overflow: visible;
+}
+.chainLink {
+  fill: none;
+  stroke: url(#cg-silver);
+  stroke-width: 7;
+  stroke-dasharray: 16 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.chainShadow {
+  fill: none;
+  stroke: rgba(176, 0, 95, 0.18);
+  stroke-width: 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.charms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
+.charm {
+  --size: calc(52px + var(--lv) * 11px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--drop) + 28px);
+  transform-origin: 50% calc(var(--drop) + 6px);
+  animation: sway 5s ease-in-out infinite var(--delay);
+  min-width: 0;
+}
+/* the little string from chain to bubble */
+.charm::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--drop) + 10px);
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #8c849a, #e8e4ee);
+}
+/* jump ring */
+.charm::after {
+  content: "";
+  position: absolute;
+  top: var(--drop);
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 3px solid #c9c4d2;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+/* inflated chrome bubble, filled with pink liquid up to the level */
+.bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 8%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 50%, rgba(80, 30, 80, 0.45) 100%),
+    linear-gradient(180deg, #f6f3f9, #c8c1d3 60%, #ece8f1);
+  box-shadow:
+    inset -6px -10px 18px rgba(60, 20, 70, 0.4),
+    inset 6px 8px 14px rgba(255, 255, 255, 0.8),
+    0 18px 26px -14px rgba(176, 0, 95, 0.6);
+  transition: transform 0.5s var(--ease-bounce);
+}
+.liquid {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: calc(var(--lv) * 18% + 4%);
+  z-index: -1;
+  background: linear-gradient(180deg, #ff7dbb, #d6007a);
+  border-radius: 45% 55% 0 0 / 18px 18px 0 0;
+  animation: slosh 3.2s ease-in-out infinite var(--delay);
+}
+/* glass highlight over everything */
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 18%;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(-30deg);
+  filter: blur(1px);
+}
+
+.logo {
+  width: 42%;
+  height: 42%;
+  color: var(--plum);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+}
+.logoText {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: calc(var(--size) * 0.24);
+  color: var(--plum);
+  text-transform: lowercase;
+}
+
+.name {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  text-align: center;
+}
+.lv {
+  margin-top: 2px;
+  color: var(--pink-ink);
+  font-size: 0.625rem;
+}
+
+.charm:hover .bubble {
+  transform: scale(1.1) rotate(-6deg);
+}
+.charm:hover .liquid {
+  animation-duration: 0.9s;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(calc(var(--sway) * -1)); }
+  50% { transform: rotate(var(--sway)); }
+}
+@keyframes slosh {
+  0%, 100% { border-radius: 45% 55% 0 0 / 18px 18px 0 0; transform: translateX(0); }
+  50% { border-radius: 58% 42% 0 0 / 22px 14px 0 0; transform: translateX(4%); }
+}
+
+@media (max-width: 720px) {
+  .charms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 18px;
+  }
+  .charm {
+    --drop: 0px !important;
+    --size: calc(44px + var(--lv) * 8px);
+    width: 30%;
+    padding-top: 28px;
+  }
+  .chain {
+    display: none;
+  }
+  .bracelet {
+    padding-top: 12px;
+    border-top: 4px solid transparent;
+    border-image: var(--chrome-bar) 1;
+  }
+  .charm::before {
+    top: 0;
+  }
+  .charm::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charm,
+  .liquid {
+    animation: none;
+  }
+  .bubble {
+    transition: none;
+  }
+}
+
+/* ---------- scroll world: charms swing with how fast you scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .charm {
+    rotate: calc(var(--vel, 0) * -16deg);
+    transition: rotate 0.35s var(--ease-bounce, ease-out);
+  }
+}

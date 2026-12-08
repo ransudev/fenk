@@ -1,26 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Caveat, DM_Mono, EB_Garamond, JetBrains_Mono, Nunito, Pinyon_Script, Playfair_Display, Silkscreen, VT323 } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Manrope, Pinyon_Script, Unbounded, VT323 } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["400", "700"] });
-const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
-const script = Pinyon_Script({ variable: "--font-script", subsets: ["latin"], weight: "400" });
-const pixel = Silkscreen({ variable: "--font-pixel", subsets: ["latin"], weight: ["400", "700"] });
-const hand = Caveat({ variable: "--font-hand", subsets: ["latin"] });
-const rounded = Nunito({ variable: "--font-rounded", subsets: ["latin"] });
+// Wide, inflated display face for the big chrome lettering.
+const display = Unbounded({ variable: "--font-display", subsets: ["latin"], weight: ["400", "700", "900"] });
+// Clean, readable body text.
+const body = Manrope({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "700", "800"] });
+// Editorial italic accent.
+const editorial = Instrument_Serif({ variable: "--font-editorial", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+// Small digital labels.
 const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], weight: ["400", "700", "800"] });
-const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], weight: ["500", "700", "800"], style: ["normal", "italic"] });
+// LCD readouts (hit counter, tickers).
 const lcd = VT323({ variable: "--font-lcd", subsets: ["latin"], weight: "400" });
-const garamond = EB_Garamond({ variable: "--font-garamond", subsets: ["latin"], style: ["normal", "italic"], weight: ["400", "600", "700"] });
+// Script flourishes.
+const script = Pinyon_Script({ variable: "--font-script", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: `${site.name}'s Card`,
-  description: "A computer science student's corner of the web: projects, skills and a little garden.",
+  title: `${site.name} — ${site.cardTitle}.exe`,
+  description: "A computer science student's digital playground: projects, skills, and a lot of liquid chrome.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FF8CC6",
+  themeColor: "#1a0614",
   viewportFit: "cover",
 };
 
@@ -32,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${playfair.variable} ${mono.variable} ${script.variable} ${garamond.variable} ${pixel.variable} ${lcd.variable} ${code.variable} ${rounded.variable} ${hand.variable} ${bodoni.variable}`}
+      className={`${display.variable} ${body.variable} ${editorial.variable} ${code.variable} ${lcd.variable} ${script.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />

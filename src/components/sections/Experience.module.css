@@ -1,0 +1,224 @@
+.experience {
+  position: relative;
+  padding: clamp(64px, 10vw, 140px) 0 clamp(80px, 12vw, 160px);
+}
+
+.layout {
+  max-width: 1440px;
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+
+/* title sticks while the cable scrolls past */
+.title {
+  position: sticky;
+  top: 96px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+.sticker {
+  --r: -6deg;
+  position: absolute;
+  left: 0.1em;
+  top: -1.5em;
+}
+.fly {
+  width: clamp(50px, 5.4vw, 84px);
+  left: 1.7em;
+  top: -0.45em;
+  rotate: -12deg;
+}
+.tw {
+  width: clamp(16px, 1.8vw, 24px);
+  left: 2.6em;
+  top: 1.1em;
+  animation-delay: -2.2s;
+}
+.titleRest {
+  position: relative;
+  z-index: 1;
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.62em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--hot-pink);
+  margin: -0.32em 0 0 0.9em;
+  rotate: -6deg;
+  text-shadow: 0 2px 0 #fff, 0 8px 22px rgba(255, 79, 163, 0.35);
+}
+.titleNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.4rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* the molten tube */
+.cable {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 clamp(44px, 6vw, 72px);
+}
+.cable::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  bottom: 0;
+  width: 16px;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, #7d7290 0%, #f6f3f9 28%, #ffffff 36%, #b8b0c6 55%, #4a3a52 78%, #ff8cc6 100%);
+  box-shadow: 0 0 24px rgba(255, 79, 163, 0.35);
+}
+/* a drop of liquid metal that slides down the cable */
+.cable::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 20px;
+  height: 34px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, #ffb3d6 40%, #d6007a 100%);
+  box-shadow: 0 0 18px rgba(255, 79, 163, 0.8);
+  animation: slide 9s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+.entry {
+  position: relative;
+  padding: 0 0 clamp(36px, 5vw, 64px);
+}
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.node {
+  position: absolute;
+  left: calc(clamp(44px, 6vw, 72px) * -1 + 4px);
+  top: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, #ff8cc6 40%, #b0005f 100%);
+  box-shadow:
+    0 0 0 4px var(--pearl),
+    0 0 0 6px rgba(214, 0, 122, 0.4),
+    0 8px 16px -4px rgba(176, 0, 95, 0.6);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.kind {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chrome-pink);
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(110, 0, 60, 0.6);
+}
+.date {
+  font-family: var(--lcd);
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 2px 8px 0;
+  background: var(--plum);
+  color: var(--blush);
+  text-shadow: 0 0 8px rgba(255, 79, 163, 0.8);
+}
+
+.role {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.org {
+  margin: 4px 0 10px;
+  font-family: var(--editorial);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--pink-ink);
+}
+
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.points li {
+  position: relative;
+  padding-left: 1.3em;
+  margin-bottom: 0.3em;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--hot-pink);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+@keyframes slide {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: calc(100% - 34px); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .titleRest {
+    font-size: 0.8em;
+    margin: 0 0 0 0.12em;
+  }
+  .fly {
+    left: auto;
+    right: 6%;
+    top: -0.15em;
+  }
+  .titleNote {
+    flex-basis: 100%;
+    margin-top: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cable::after {
+    display: none;
+  }
+}

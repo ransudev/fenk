@@ -7,6 +7,10 @@ export const site = {
   name: "Precious Angel Miñoza",
   /** Shown in the script title on the front: "<cardTitle>'s Card". */
   cardTitle: "fairychin23",
+  /** The welcome.txt pop-up in the hero. It opens with your name, major, school and class; this line follows. */
+  heroIntro: "Welcome to my little corner of the internet. Have a look around, and say hi on the way out.",
+  /** Caption under your photo in the hero. */
+  photoCaption: "that's me",
   /** Shown in the footer copyright line. */
   year: 2026,
 

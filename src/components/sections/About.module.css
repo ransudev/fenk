@@ -1,0 +1,299 @@
+.about {
+  position: relative;
+  padding: clamp(72px, 12vw, 160px) 0 0;
+  overflow: hidden;
+}
+
+/* asymmetric magazine spread */
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "title title title title title title title card card card card card"
+    "quote quote quote quote quote quote quote card card card card card"
+    ".     body  body  body  body  body  .     card card card card card";
+  column-gap: clamp(12px, 2vw, 32px);
+  row-gap: clamp(20px, 3vw, 40px);
+  padding: clamp(32px, 5vw, 64px) var(--gutter) clamp(56px, 8vw, 110px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.title {
+  grid-area: title;
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 10vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+.title em {
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--hot-pink);
+  text-shadow: 0 0 22px rgba(255, 79, 163, 0.45);
+  font-size: 1.05em;
+  margin-left: -0.08em;
+}
+
+.quote {
+  grid-area: quote;
+  position: relative;
+  margin: 0;
+  padding-left: clamp(28px, 5vw, 72px);
+}
+.quote p {
+  margin: 0;
+  font-family: var(--editorial);
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.quoteMark {
+  position: absolute;
+  left: 0;
+  top: -0.2em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3.6rem, 7vw, 6rem);
+  line-height: 1;
+  background: var(--chrome-pink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.body {
+  grid-area: body;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+.body p {
+  margin: 0 0 1em;
+}
+.sig {
+  color: var(--pink-ink);
+}
+
+/* ---------- the card, floating over a pink halftone blob ---------- */
+.cardZone {
+  grid-area: card;
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px) 0;
+}
+
+/* a glossy puddle of pink liquid metal the card floats over */
+.pool {
+  position: absolute;
+  inset: 4% -10% 2% -2%;
+  z-index: -1;
+  border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+  background:
+    radial-gradient(38% 22% at 32% 22%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 50% at 60% 92%, rgba(122, 0, 69, 0.55), transparent 70%),
+    radial-gradient(90% 80% at 45% 40%, #ffc6e1 0%, #ff7dbb 45%, #e0157f 78%, #9c0055 100%);
+  box-shadow:
+    inset -18px -26px 50px rgba(110, 0, 60, 0.45),
+    inset 14px 18px 40px rgba(255, 255, 255, 0.45),
+    0 40px 80px -30px rgba(214, 0, 122, 0.55);
+  animation: blob 16s ease-in-out infinite;
+}
+
+.card {
+  width: 100%;
+  transform: rotate(-4deg);
+  transition: transform 0.8s var(--ease-liquid);
+}
+.cardZone:hover .card {
+  transform: rotate(-1deg);
+}
+
+.sticker {
+  --r: 6deg;
+  position: absolute;
+  left: 0.15em;
+  top: -1.9em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+}
+.fly {
+  width: clamp(54px, 6vw, 92px);
+  right: -0.2em;
+  top: -0.55em;
+  rotate: 14deg;
+}
+.tw {
+  width: clamp(18px, 2vw, 30px);
+  left: 46%;
+  bottom: -0.3em;
+}
+
+.orbA {
+  position: absolute;
+  width: clamp(48px, 6vw, 84px);
+  left: -2%;
+  top: 4%;
+  animation: bob 6s ease-in-out infinite;
+  filter: drop-shadow(0 14px 18px rgba(176, 0, 95, 0.35));
+}
+.heart {
+  position: absolute;
+  width: clamp(40px, 5vw, 70px);
+  right: -2%;
+  bottom: 10%;
+  z-index: 2;
+  transform: rotate(14deg);
+  animation: bob 7s ease-in-out infinite -2s;
+  filter: drop-shadow(0 12px 16px rgba(176, 0, 95, 0.35));
+}
+
+/* ---------- "currently" LCD ticker cutting across the spread ---------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  margin: 0 -2vw clamp(24px, 4vw, 48px);
+  background: var(--chrome-bar);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -2px 6px rgba(80, 40, 90, 0.3),
+    0 18px 40px -20px rgba(214, 0, 122, 0.6);
+}
+.ticker::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: var(--plum);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+}
+
+.belt {
+  position: relative;
+  display: flex;
+  width: max-content;
+  animation: belt 38s linear infinite;
+}
+.ticker:hover .belt {
+  animation-play-state: paused;
+}
+
+.track {
+  display: flex;
+  margin: 0;
+  padding: 18px 0;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-right: 28px;
+  white-space: nowrap;
+}
+
+.key {
+  font-family: var(--code);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bubblegum);
+}
+.value {
+  margin: 0;
+  font-family: var(--lcd);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1;
+  color: var(--blush);
+  text-shadow: 0 0 10px rgba(255, 79, 163, 0.8);
+}
+/* chrome four-point star between items */
+.item::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  align-self: center;
+  margin-left: 14px;
+  background: var(--chrome);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+@keyframes belt {
+  to { transform: translateX(-50%); }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%; }
+  50% { border-radius: 44% 56% 60% 40% / 56% 42% 58% 44%; }
+}
+@keyframes bob {
+  50% { translate: 0 -14px; }
+}
+
+@media (max-width: 600px) {
+  .quote {
+    padding-left: 0;
+  }
+  .quoteMark {
+    position: static;
+    display: block;
+    height: 0.5em;
+    font-size: 3.4rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .spread {
+    grid-template-areas:
+      "title title title title title title title title title title title title"
+      "quote quote quote quote quote quote quote quote quote quote quote quote"
+      "card  card  card  card  card  card  card  card  card  card  card  card"
+      "body  body  body  body  body  body  body  body  body  body  body  body";
+  }
+  .cardZone {
+    padding: 32px 4px;
+  }
+  .pool {
+    inset: 0 -6% 30%;
+  }
+}
+
+/* phones show the readable details list under the card: keep it level */
+@media (max-width: 560px) {
+  .card,
+  .cardZone:hover .card {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .belt {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .belt > [aria-hidden] {
+    display: none;
+  }
+  .track {
+    flex-wrap: wrap;
+    padding: 18px var(--gutter);
+    row-gap: 8px;
+  }
+  .pool,
+  .orbA,
+  .heart {
+    animation: none;
+  }
+}

@@ -1,0 +1,57 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.back {
+  z-index: 0;
+}
+/* the near layer sits over the page but under the player nav, out of focus like a lens */
+.front {
+  z-index: 30;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+}
+.item > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.back .item {
+  opacity: 0.75;
+}
+.front .item {
+  opacity: 0.6;
+  filter: blur(3px) drop-shadow(0 20px 30px rgba(26, 6, 20, 0.35));
+}
+
+/* hide the near layer while the intro is on stage */
+:global(html[data-intro="playing"]) .layer {
+  opacity: 0;
+}
+.layer {
+  transition: opacity 0.8s ease;
+}
+
+@media (max-width: 760px) {
+  .desk {
+    display: none;
+  }
+  .front .item {
+    opacity: 0.45;
+    filter: blur(2.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front {
+    display: none;
+  }
+}

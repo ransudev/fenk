@@ -13,9 +13,9 @@ export default function CardFront({ inactive = false }: { inactive?: boolean }) 
 
       <header className={s.top}>
         <span className={s.club}>{site.clubName}</span>
-        <h1 className={s.idTitle}>
+        <p className={s.idTitle}>
           Identity Card <span className="sr-only">for {site.name}</span>
-        </h1>
+        </p>
       </header>
 
       <div className={s.body}>

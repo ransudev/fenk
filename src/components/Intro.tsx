@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import TypeGarden from "./garden/TypeGarden";
-import { Y2K_PINK, type Garden } from "./garden/engine";
+import { CHROME_PINK, type Garden } from "./garden/engine";
 import { site } from "@/content/site";
 import styles from "./Intro.module.css";
 
@@ -81,9 +81,10 @@ export default function Intro() {
             fontVar="--font-code"
             options={{
               transparent: true,
-              palette: Y2K_PINK,
+              palette: CHROME_PINK,
               textStyle: "chrome",
               sparkles: true,
+              roses3d: true,
               onEnter: finish,
               onUserType: () => {
                 if (timer.current) clearTimeout(timer.current);
@@ -93,6 +94,9 @@ export default function Intro() {
           />
         )}
         <div className={`${styles.scan} scanlines`} aria-hidden="true" />
+        <span className={`${styles.boot} label`} aria-hidden="true">
+          precious_os 2003 · booting {site.introText}.exe
+        </span>
       </div>
 
       {phase === "leaving" && <div className={styles.flash} aria-hidden="true" />}
@@ -115,7 +119,7 @@ export default function Intro() {
             </>
           )}
         </div>
-        <button type="button" className={`${styles.skip} glossy-btn`} onClick={finish}>
+        <button type="button" className={`${styles.skip} chrome-btn chrome-btn--pink`} onClick={finish}>
           open the card ♡
         </button>
       </div>
